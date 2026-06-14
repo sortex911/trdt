@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | Abhishek</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/examples/jsm/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body data-page="about">
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="glass-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Abhishek</span></a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a class="active" href="about.html">About</a>
+          <a href="skills.html">Skills</a>
+          <a href="projects.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-shell narrow">
+      <section class="page-hero section-reveal" style="position: relative; overflow: hidden; min-height: 500px; max-height: 500px; width: 100%; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: rgba(3, 6, 11, 0.5);">
+        <canvas id="ballpit-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;"></canvas>
+        <div style="position: relative; z-index: 1; pointer-events: none; padding: 2rem;">
+          <p class="eyebrow" style="margin-bottom: 1rem;">About Me</p>
+          <h1 style="margin: 0; text-shadow: 0 4px 20px rgba(0,0,0,0.8);">Security-minded developer with a Linux-first workflow.</h1>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="glass-card section-reveal">
+          <h2>Who I Am</h2>
+          <p>
+            I am Abhishek, a BCA student passionate about cybersecurity, ethical hacking,
+            Linux systems, and modern web development. I enjoy building innovative digital
+            solutions, exploring AI-powered tools, and learning emerging technologies.
+          </p>
+          <p>
+            My goal is to combine security and development skills to create reliable,
+            practical, and secure applications.
+          </p>
+        </article>
+
+        <aside class="timeline glass-card section-reveal">
+          <h2>Focus Areas</h2>
+          <div class="timeline-item">
+            <span>01</span>
+            <div>
+              <strong>Cybersecurity</strong>
+              <p>Vulnerability assessment, network security, and TryHackMe practice labs.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span>02</span>
+            <div>
+              <strong>Development</strong>
+              <p>React, Next.js, TypeScript, and polished frontend experiences.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span>03</span>
+            <div>
+              <strong>Automation</strong>
+              <p>AI development tools, MCP integrations, and productivity workflows.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script type="module">
+      import { createBallpit } from './ballpit.js';
+      const canvas = document.getElementById('ballpit-canvas');
+      if (canvas) {
+        createBallpit(canvas, {
+          count: 200,
+          gravity: 0.7,
+          friction: 0.8,
+          wallBounce: 0.95,
+          followCursor: true,
+          colors: [0x53e7ff, 0x7dffb2, 0xff6ad5, 0xffd166]
+        });
+      }
+    </script>
+  </body>
+</html>
